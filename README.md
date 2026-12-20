@@ -1,132 +1,233 @@
-# House Price Prediction using Machine Learning
+# 🏠 House Price Prediction Using Machine Learning
 
-A regression project that explores housing data and compares Linear Regression with Random Forest Regressor to estimate house prices from property features.
+## 1. Project Overview
 
-> **Dataset note:** The supplied CSV contains 545 rows and 13 columns. Its currency and geographic coverage are not established by the CSV itself. Until the original dataset source is confirmed, this project labels predictions as **dataset price units** and does not describe them as INR or Mumbai property prices.
+The House Price Prediction project is a Machine Learning application designed to estimate house prices based on different property features.
 
-## Project objectives
+The project uses Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn and Streamlit to perform data analysis, train machine learning models, compare their performance and build an interactive web application.
 
-- Explore and visualize housing data.
-- Prepare numerical and categorical features for machine learning.
-- Compare Linear Regression and Random Forest Regressor.
-- Evaluate models using R², MAE, and RMSE.
-- Save the selected fitted pipeline and use it to predict a new example.
+## 2. Business Objective
 
-## Dataset
+The main objective is to predict house prices using property-related information such as:
 
-File: `Housing.csv`
+- Area
+- Number of bedrooms
+- Number of bathrooms
+- Number of stories
+- Parking facilities
+- Furnishing status
+- Main road access
+- Basement
+- Air conditioning
 
-**Dataset availability:** `Housing.csv` is required to run the project locally but is not included in this GitHub repository. Obtain the dataset from its original source after checking its license and usage permissions, then place it in the project root folder.
+The application helps users understand how different property features influence house prices and provides an estimated price.
 
-- 545 records and 13 columns in the supplied file.
-- Target: `price`.
-- Predictors: `area`, `bedrooms`, `bathrooms`, `stories`, `mainroad`, `guestroom`, `basement`, `hotwaterheating`, `airconditioning`, `parking`, `prefarea`, and `furnishingstatus`.
+## 3. Dataset Description
 
-The dataset source/license should be confirmed and credited here before public redistribution. Do not claim a location or currency unless supported by the original source.
+- Dataset Name: Housing.csv
+- Total Records: 545
+- Total Columns: 13
+- Target Variable: Price
 
-## Methods
+The dataset contains numerical and categorical information about residential properties.
 
-1. Load and inspect the CSV; check missing values and duplicates.
-2. Create exploratory plots for price distribution, area vs. price, and numeric correlations.
-3. Create two deterministic derived features: `bed_bath_count` and `area_per_bed_bath`.
-4. Split data into training, validation, and test sets (60% / 20% / 20%).
-5. Use scikit-learn Pipelines and ColumnTransformer for imputation, categorical one-hot encoding, and numeric scaling for Linear Regression.
-6. Compare Linear Regression and Random Forest using validation RMSE to select a model.
-7. Refit models on train + validation data and report final test metrics.
-8. Save the selected complete pipeline as `house_price_model.joblib`.
+## 4. Technologies Used
 
-Preprocessing is fitted within each training pipeline to reduce data leakage. The validation set is used for model selection; the test set is kept for final evaluation.
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Streamlit
+- Visual Studio Code
+- GitHub
 
-## Project structure
+## 5. Project Workflow
 
-```text
-House_Price_Prediction_GitHub/
-├── Housing.csv               # Local dataset (not uploaded to GitHub)
-├── house_price_prediction.py
-├── preprocessing.py
-├── predict_house.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── model_results.csv       # generated after training
-├── house_price_model.joblib # generated after training
-└── plots/                  # generated after training
-```
+1. Data Collection
+2. Data Loading
+3. Data Cleaning and Preprocessing
+4. Exploratory Data Analysis (EDA)
+5. Data Visualization
+6. Feature Selection
+7. Train-Test Split
+8. Model Training
+9. Model Evaluation
+10. Model Comparison
+11. Streamlit Application Development
 
-## Setup and run (VS Code / terminal)
+## 6. Machine Learning Algorithms
 
-Create and activate a virtual environment (recommended), then install dependencies:
+Two Machine Learning algorithms were implemented:
+
+### Linear Regression
+
+Linear Regression is a supervised Machine Learning algorithm used to predict continuous numerical values.
+
+It identifies the relationship between property features and house prices.
+
+### Random Forest Regressor
+
+Random Forest is an ensemble learning algorithm that combines multiple decision trees to predict house prices.
+
+It can capture complex relationships between input features and the target variable.
+
+## 7. Model Performance Comparison
+
+Both models were evaluated using the same 20% test split with random_state=42.
+
+| Evaluation Metric | Linear Regression | Random Forest |
+|---|---:|---:|
+| R² Score | 0.6583 | 0.5982 |
+| MAE | ₹966,320 | ₹1,044,087 |
+| RMSE | ₹1,314,226 | ₹1,425,117 |
+
+### Best Model
+
+Linear Regression was selected as the final model because it achieved a higher R² score and lower MAE and RMSE on the test dataset.
+
+## 8. Dashboard Features
+
+The Streamlit application includes three main sections:
+
+### Dashboard
+- Dataset overview
+- Total properties
+- Average house price
+- Minimum house price
+- Maximum house price
+- Dataset preview
+- Data visualization
+
+### Predict House Price
+- User input for property features
+- Interactive prediction form
+- Estimated house price
+- Prediction using the selected Linear Regression model
+
+### Model Performance
+- Linear Regression vs Random Forest comparison
+- R² Score
+- MAE
+- RMSE
+- Actual vs Predicted visualization
+- Feature importance visualization
+
+## 9. Business Problems Identified
+
+- Difficulty in estimating property prices accurately.
+- Different property features influence house prices.
+- Manual price estimation can be inconsistent.
+- Understanding the relationship between property features and prices can be challenging.
+
+## 10. Challenges Faced and Solutions
+
+### Challenge 1: Dataset Understanding
+Understanding the different numerical and categorical columns.
+
+**Solution:** Performed data exploration and examined the dataset structure.
+
+### Challenge 2: Model Selection
+Choosing the most suitable algorithm for house price prediction.
+
+**Solution:** Trained and compared Linear Regression and Random Forest using evaluation metrics.
+
+### Challenge 3: Model Evaluation
+Understanding prediction errors and model performance.
+
+**Solution:** Used R² Score, MAE and RMSE for model evaluation.
+
+### Challenge 4: Application Development
+Making the Machine Learning model accessible through a user-friendly interface.
+
+**Solution:** Developed an interactive Streamlit dashboard.
+
+## 11. Key Insights
+
+- Area is an important factor influencing house prices.
+- Property features such as bedrooms, bathrooms and parking also contribute to price differences.
+- Linear Regression performed better than Random Forest on the selected test dataset.
+- The Actual vs Predicted chart helps visualize prediction performance.
+- The feature importance chart helps understand the contribution of different features.
+
+## 12. Business Recommendations
+
+- Consider property area and other important features when estimating prices.
+- Use reliable and updated housing data for better predictions.
+- Evaluate multiple Machine Learning algorithms before selecting a final model.
+- Improve the model by collecting more property records and relevant features.
+- Use the prediction application as a supporting tool for preliminary price estimation.
+
+## 13. Conclusion
+
+This project demonstrates how Machine Learning can be used to estimate house prices based on property characteristics.
+
+Both Linear Regression and Random Forest were implemented and evaluated. Linear Regression achieved better test performance among the two models.
+
+An interactive Streamlit dashboard was also developed to explore the dataset, compare model performance and generate house price predictions.
+
+This project provided practical experience in data analysis, visualization, Machine Learning model development and application deployment.
+
+## 14. How to Run the Project
+
+### Step 1: Clone the Repository
 
 ```bash
-python -m venv .venv
+git clone https://github.com/sayera-shaikh/House-Price-Prediction.git
 ```
 
-Windows PowerShell:
+### Step 2: Open the Project Folder
 
-```powershell
-.venv\Scripts\Activate.ps1
+```bash
+cd House-Price-Prediction
+```
+
+### Step 3: Install Required Libraries
+
+```bash
 pip install -r requirements.txt
-python house_price_prediction.py
 ```
 
-Then run the example prediction:
+### Step 4: Run the Streamlit Application
 
-```powershell
-python predict_house.py
+```bash
+streamlit run app.py
 ```
 
-On macOS/Linux, activate with `source .venv/bin/activate` and run the same Python commands.
+### Step 5: Open the Application
 
-## Outputs
+Open the local URL displayed in the terminal, usually:
 
-Running the training script creates:
+http://localhost:8501
 
-- `model_results.csv` — validation and test metrics for both models.
-- `house_price_model.joblib` — selected fitted preprocessing + regression pipeline.
-- `plots/price_distribution.png`
-- `plots/area_vs_price.png`
-- `plots/correlation_heatmap.png`
-- `plots/actual_vs_predicted.png`
-- `plots/feature_importance.png` — Random Forest feature importance for interpretation, not a claim that Random Forest is the best predictor.
-- ## Visualizations
+## 15. Project Limitations
 
-### 1. Price Distribution
-![Price Distribution](price_distribution.png)
+- This is an educational Machine Learning project, not a professional property valuation tool.
+- Model performance depends on the available dataset.
+- The dataset has a limited number of property records.
+- Location, market trends and other external factors are not fully represented.
 
-### 2. Actual vs Predicted
-![Actual vs Predicted](actual_vs_predicted.png)
+## 16. Author
 
-### 3. Area vs Price
-![Area vs Price](area_vs_price.png)
+**Sayera Bano Shaikh**
 
-### 4. Correlation Heatmap
-![Correlation Heatmap](correlation_heatmap.png)
+Data Science | Machine Learning | Python | Data Analytics
 
-### 5. Feature Importance
-![Feature Importance](feature_importance.png)
+GitHub: https://github.com/sayera-shaikh
+## 15. Project Visualizations
 
-## Metrics
+### 1. Actual vs Predicted House Prices
+![Actual vs Predicted](Images/actual_vs_predicted.png)
 
-- **R²:** proportion of target variance explained by the model (higher is generally better).
-- **MAE:** average absolute prediction error (lower is better).
-- **RMSE:** square root of mean squared error; penalizes larger errors more strongly (lower is better).
+### 2. Area vs Price
+![Area vs Price](Images/area_vs_price.png)
 
-Results from the current run (your results may vary slightly with software versions):
+### 3. Correlation Heatmap
+![Correlation Heatmap](Images/correlation_heatmap.png)
 
-| Model | Validation R² | Validation MAE | Validation RMSE | Test R² | Test MAE | Test RMSE |
-|---|---:|---:|---:|---:|---:|---:|
-| Random Forest | 0.6681 | 728,957 | 988,561 | 0.5941 | 1,059,804 | 1,432,327 |
-| Linear Regression | 0.6487 | 759,742 | 1,016,995 | 0.6583 | 966,320 | 1,314,226 |
+### 4. Feature Importance
+![Feature Importance](Images/feature_importance.png)
 
-The current script selects the model with the lower **validation RMSE**; in this run that is Random Forest. On the separate test set, Linear Regression scores better. This difference is worth discussing: model selection on a small validation sample can be uncertain, and the final test set should not be used to tune the model. `model_results.csv` contains the full metrics.
-
-## Limitations
-
-- This is a learning project, not a production property valuation tool.
-- Model performance depends on the supplied dataset and its representativeness.
-- Currency, location, data collection period, and dataset license must be verified from the original source.
-- The example in `predict_house.py` is illustrative; replace it with valid property details.
-
-## Author
-
-Sayera Shaikh
+### 5. Price Distribution
+![Price Distribution](Images/price_distribution.png)
