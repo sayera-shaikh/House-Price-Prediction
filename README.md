@@ -218,16 +218,16 @@ GitHub: https://github.com/sayera-shaikh
 ## 15. Project Visualizations
 
 ### 1. Actual vs Predicted House Prices
-![Actual vs Predicted](Images/actual_vs_predicted.png)
+![Actual vs Predicted](/actual_vs_predicted.png)
 
 ### 2. Area vs Price
-![Area vs Price](Images/area_vs_price.png)
+![Area vs Price](/area_vs_price.png)
 
 ### 3. Correlation Heatmap
-![Correlation Heatmap](Images/correlation_heatmap.png)
+![Correlation Heatmap](/correlation_heatmap.png)
 
 ### 4. Feature Importance
-![Feature Importance](Images/feature_importance.png)
+![Feature Importance](/feature_importance.png)
 
 ### 5. Price Distribution
-![Price Distribution](Images/price_distribution.png)
+![Price Distribution](/price_distribution.png)
